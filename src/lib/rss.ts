@@ -128,8 +128,9 @@ function processDescriptionHtml(raw: unknown): string {
 }
 
 // 챕터 표기는 에피소드마다 다르다: <li><p>00:00 제목</p></li>, <li>00:00 제목</li>, <p>00:00 제목</p>
+// Spotify 편집기는 마지막 항목 끝에 <br>을 붙이기도 한다: <li>1:43:08 마무리<br></li>
 const CHAPTER_PATTERN =
-  /<(li|p)\b[^>]*>\s*(?:<p\b[^>]*>)?\s*((?:\d{1,2}:)?\d{1,2}:\d{2})\s+([^<]+?)\s*(?:<\/p>\s*)?<\/\1>/gi;
+  /<(li|p)\b[^>]*>\s*(?:<p\b[^>]*>)?\s*((?:\d{1,2}:)?\d{1,2}:\d{2})\s+([^<]+?)\s*(?:<br\s*\/?>\s*)*(?:<\/p>\s*)?<\/\1>/gi;
 
 // 쇼노트에서 챕터 목록을 떼어내 따로 돌려준다. 남은 빈 목록과 "챕터"·"목차" 제목도 지운다
 function extractChapters(raw: unknown): { chapters: Chapter[]; html: string } {
